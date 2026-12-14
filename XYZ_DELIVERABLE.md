@@ -17,3 +17,8 @@
   - Badges: `6-DOF GNC` · `PINN + PPO` · `INT8 ONNX/C99`
 - **NDA / Accuracy Flags:**
   - Milestone 2 closed-loop `HOVERSLAM` tuning is in progress (`37/39` non-E2E tests passing); all trajectories are simulated.
+
+## Simulation Results
+
+![AETHER-GNC Powered-Descent Trajectory & Velocity Profile](docs/plots/aether_gnc_descent.png)
+
