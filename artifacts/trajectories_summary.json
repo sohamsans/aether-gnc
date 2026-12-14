@@ -1,0 +1,6 @@
+{
+  "fail_steps": 120,
+  "mid_steps": 180,
+  "success_steps": 1421,
+  "onnx_avg_step_ms": 0.9469
+}

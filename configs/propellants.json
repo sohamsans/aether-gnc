@@ -1,0 +1,38 @@
+{
+  "LOX_LCH4": {
+    "name": "Liquid Oxygen / Liquid Methane",
+    "isp_vac_s": 363.0,
+    "isp_sl_s": 325.0,
+    "ve_vac_m_s": 3559.8,
+    "bulk_density_kg_m3": 825.0,
+    "mixture_ratio": 3.6,
+    "boiloff_rate_per_day": 0.0015
+  },
+  "LOX_RP1": {
+    "name": "Liquid Oxygen / Kerosene (RP-1)",
+    "isp_vac_s": 348.0,
+    "isp_sl_s": 311.0,
+    "ve_vac_m_s": 3412.7,
+    "bulk_density_kg_m3": 1020.0,
+    "mixture_ratio": 2.56,
+    "boiloff_rate_per_day": 0.0010
+  },
+  "N2O4_MMH": {
+    "name": "Nitrogen Tetroxide / Monomethylhydrazine",
+    "isp_vac_s": 320.0,
+    "isp_sl_s": 285.0,
+    "ve_vac_m_s": 3138.1,
+    "bulk_density_kg_m3": 1180.0,
+    "mixture_ratio": 1.65,
+    "boiloff_rate_per_day": 0.0
+  },
+  "COLD_GAS_N2": {
+    "name": "Cold-Gas Nitrogen (300 bar)",
+    "isp_vac_s": 70.0,
+    "isp_sl_s": 65.0,
+    "ve_vac_m_s": 686.5,
+    "bulk_density_kg_m3": 280.0,
+    "mixture_ratio": 1.0,
+    "boiloff_rate_per_day": 0.0
+  }
+}

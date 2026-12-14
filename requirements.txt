@@ -1,0 +1,14 @@
+numpy>=1.26.0
+scipy>=1.11.0
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+onnx>=1.15.0
+onnxruntime>=1.17.0
+pytest>=8.0.0
+kaggle>=1.6.0
+# Optional astrodynamics & Kaggle heavy compute:
+# torch>=2.2.0
+# astropy>=6.0.0
+# lamberthub>=1.0.0
+# jplephem>=2.21

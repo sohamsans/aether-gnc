@@ -1,0 +1,30 @@
+{
+  "AL_LI_2195": {
+    "name": "Aluminum-Lithium 2195",
+    "density_kg_m3": 2700.0,
+    "max_temp_k": 450.0,
+    "max_q_pa": 45000.0,
+    "inert_mass_fraction": 0.085
+  },
+  "SS_304L": {
+    "name": "Stainless Steel 304L",
+    "density_kg_m3": 8000.0,
+    "max_temp_k": 1100.0,
+    "max_q_pa": 85000.0,
+    "inert_mass_fraction": 0.105
+  },
+  "CARBON_CARBON_TPS": {
+    "name": "Carbon-Carbon + PICA-X TPS",
+    "density_kg_m3": 1850.0,
+    "max_temp_k": 1950.0,
+    "max_q_pa": 70000.0,
+    "inert_mass_fraction": 0.075
+  },
+  "INCONEL_718": {
+    "name": "Inconel 718 Superalloy",
+    "density_kg_m3": 8190.0,
+    "max_temp_k": 1250.0,
+    "max_q_pa": 95000.0,
+    "inert_mass_fraction": 0.115
+  }
+}

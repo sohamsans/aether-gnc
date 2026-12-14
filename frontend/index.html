@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER-GNC | KSP VAB &amp; Universe Sandbox Mission Control</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">AETHER-GNC <span class="badge">VAB + PINN 6-DOF</span></div>
+    <div class="metrics-strip">
+      <span>Wet Mass: <strong id="top-wet-mass">--</strong> kg</span>
+      <span>Dry Mass: <strong id="top-dry-mass">--</strong> kg</span>
+      <span>TWR: <strong id="top-twr">--</strong></span>
+      <span>&#916;v Descent: <strong id="top-dv">--</strong> m/s</span>
+    </div>
+    <div class="backend-toggle">
+      <input id="backend-url" type="text" value="http://localhost:8000" title="Local or Kaggle Cloudflared URL" />
+      <button id="btn-connect">Connect</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="builder">1. KSP Vehicle Assembly (VAB)</button>
+    <button class="tab-btn" data-tab="universe">2. Universe Sandbox World</button>
+    <button class="tab-btn" data-tab="stk">3. STK Orbit &amp; GMAT</button>
+    <button class="tab-btn" data-tab="landing">4. 3D 6-DOF Powered Descent</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: KSP VAB -->
+    <section id="tab-builder" class="tab-panel active">
+      <div class="sidebar">
+        <h3>Parts Palette (Click to Add)</h3>
+        <div id="parts-palette" class="palette-list"></div>
+        <hr class="sep" />
+        <h3>Mission Auto-Sizer</h3>
+        <label>Target Body
+          <select id="target-body">
+            <option value="Moon">Moon (1.62 m/s²)</option>
+            <option value="Mars">Mars (3.72 m/s²)</option>
+            <option value="Earth">Earth (9.81 m/s²)</option>
+            <option value="Europa">Europa (1.31 m/s²)</option>
+            <option value="Titan">Titan (1.35 m/s²)</option>
+          </select>
+        </label>
+        <label>Payload Mass (kg) <input id="payload-mass" type="number" value="1200" /></label>
+        <button id="btn-solve-mission" class="primary">Auto-Assemble Recommended</button>
+      </div>
+
+      <div id="ksp-viewport" class="viewport">
+        <div class="vab-overlay">Drag: Orbit &bull; Scroll: Zoom &bull; Right-Drag: Pan &bull; <span style="color:#facc15">&#9679; CoM</span></div>
+      </div>
+
+      <div class="sidebar right">
+        <h3>Vehicle Stack (Top &rarr; Bottom)</h3>
+        <div id="vehicle-stack" class="stack-list"></div>
+        <button id="btn-clear-stack" class="secondary">Clear Stack</button>
+        <hr class="sep" />
+        <h3>Engineering Readout</h3>
+        <pre id="mission-output" class="console"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 2: UNIVERSE SANDBOX -->
+    <section id="tab-universe" class="tab-panel">
+      <div class="sidebar">
+        <h3>Universe Sandbox World</h3>
+        <label>Preset Body
+          <select id="us-preset">
+            <option value="Earth">Earth</option>
+            <option value="Moon">Moon</option>
+            <option value="Mars" selected>Mars</option>
+            <option value="Europa">Europa</option>
+            <option value="Titan">Titan</option>
+            <option value="Custom">Custom Exoplanet</option>
+          </select>
+        </label>
+        <label>Surface Gravity (m/s²): <span id="val-g0">3.72</span>
+          <input id="us-g0" type="range" min="0.5" max="25.0" step="0.1" value="3.72" />
+        </label>
+        <label>Planet Radius (km): <span id="val-rad">3389</span>
+          <input id="us-rad" type="range" min="500" max="15000" step="50" value="3389" />
+        </label>
+        <label>Atm Density &rho;₀ (kg/m³): <span id="val-rho">0.02</span>
+          <input id="us-rho" type="range" min="0.0" max="6.0" step="0.01" value="0.02" />
+        </label>
+        <label>Scale Height (km): <span id="val-sh">11.1</span>
+          <input id="us-sh" type="range" min="1.0" max="40.0" step="0.5" value="11.1" />
+        </label>
+        <label>Wind / Storm Severity: <span id="val-wind">0.2</span>
+          <input id="us-wind" type="range" min="0.0" max="1.0" step="0.05" value="0.2" />
+        </label>
+      </div>
+      <div id="universe-viewport" class="viewport"></div>
+    </section>
+
+    <!-- TAB 3: STK ORBIT -->
+    <section id="tab-stk" class="tab-panel">
+      <div class="sidebar">
+        <h3>Open-Source STK &amp; GMAT</h3>
+        <label>Destination
+          <select id="stk-dest">
+            <option value="Mars">Mars</option>
+            <option value="Moon">Moon</option>
+            <option value="Europa">Europa</option>
+          </select>
+        </label>
+        <button id="btn-solve-stk" class="primary">Compute Transfer &amp; GMAT Script</button>
+        <pre id="stk-output" class="console"></pre>
+      </div>
+      <div id="cesiumContainer" class="viewport"></div>
+    </section>
+
+    <!-- TAB 4: 6-DOF POWERED DESCENT -->
+    <section id="tab-landing" class="tab-panel">
+      <div class="sidebar">
+        <h3>6-DOF Descent Telemetry</h3>
+        <button id="btn-start-sim" class="primary">Launch 6-DOF Descent</button>
+        <div class="hud-card">Altitude: <strong id="hud-alt">--</strong> m</div>
+        <div class="hud-card">Vertical Vel: <strong id="hud-vz">--</strong> m/s</div>
+        <div class="hud-card">Main Fuel: <strong id="hud-fuel">--</strong> %</div>
+        <div class="hud-card">RCS N2: <strong id="hud-rcs">--</strong> %</div>
+      </div>
+      <div id="landing-viewport" class="viewport"></div>
+    </section>
+  </main>
+
+  <script src="js/ksp_builder_3d.js"></script>
+  <script src="js/universe_sandbox_3d.js"></script>
+  <script src="js/cesium_stk_orbit.js"></script>
+  <script src="js/landing_presentation_3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
