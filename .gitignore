@@ -8,3 +8,12 @@ dist/
 build/
 *.log
 
+
+.claude/
+.gemini/
+.agent/
+.agents/
+GEMINI.md
+CLAUDE.md
+gemini-code-*.md
+
